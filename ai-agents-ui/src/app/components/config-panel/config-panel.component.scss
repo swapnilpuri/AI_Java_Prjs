@@ -1,0 +1,81 @@
+.config-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.section {
+  padding: 14px 16px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #7986cb;
+
+  mat-icon { font-size: 16px; height: 16px; width: 16px; }
+}
+
+.agent-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.agent-radio {
+  ::ng-deep .mdc-form-field { width: 100%; }
+  ::ng-deep .mdc-radio { flex-shrink: 0; }
+}
+
+.agent-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0;
+
+  .agent-icon {
+    font-size: 20px;
+    height: 20px;
+    width: 20px;
+    color: #7986cb;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .agent-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e0e0e0;
+  }
+
+  .agent-desc {
+    font-size: 11px;
+    color: #546e7a;
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+}
+
+.session-field { margin-bottom: 8px; }
+
+.session-actions {
+  display: flex;
+  gap: 8px;
+
+  button {
+    flex: 1;
+    font-size: 12px;
+
+    mat-icon { font-size: 16px; height: 16px; width: 16px; margin-right: 4px; }
+  }
+}
+
+mat-divider {
+  border-color: #2a2d3e !important;
+}

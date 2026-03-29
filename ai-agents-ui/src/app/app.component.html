@@ -1,0 +1,56 @@
+<!-- ── Header ──────────────────────────────────────────────────────────────── -->
+<mat-toolbar class="app-toolbar">
+  <mat-icon class="logo-icon">smart_toy</mat-icon>
+  <span class="app-title">AI Agents POC</span>
+  <span class="spacer"></span>
+
+  <!-- Agent type indicator -->
+  <div class="active-agent">
+    <mat-icon>{{ agentType === 'react' ? 'psychology' : agentType === 'plan' ? 'account_tree' : 'hub' }}</mat-icon>
+    <span>{{ agentType === 'react' ? 'ReAct' : agentType === 'plan' ? 'Planner' : 'Orchestrator' }}</span>
+  </div>
+
+  <!-- Session indicator -->
+  <div class="session-indicator" matTooltip="Current session ID">
+    <mat-icon>key</mat-icon>
+    <span>{{ sessionId }}</span>
+  </div>
+
+  <!-- Connection status -->
+  <div class="health-dot" [class.connected]="isConnected"
+       [matTooltip]="isConnected ? 'Backend connected (' + health?.tools?.length + ' tools)' : 'Backend offline'">
+    <span class="dot"></span>
+    <span>{{ isConnected ? 'Connected' : 'Offline' }}</span>
+  </div>
+</mat-toolbar>
+
+<!-- ── Layout ──────────────────────────────────────────────────────────────── -->
+<mat-sidenav-container class="app-container">
+
+  <!-- Sidebar -->
+  <mat-sidenav mode="side" opened class="sidebar">
+    <app-config-panel
+      [agentType]="agentType"
+      [sessionId]="sessionId"
+      [context]="context"
+      (agentTypeChange)="onAgentTypeChange($event)"
+      (sessionIdChange)="sessionId = $event"
+      (contextChange)="context = $event"
+      (newSession)="onNewSession()"
+      (clearSession)="onClearSession()">
+    </app-config-panel>
+
+    <app-tools-panel></app-tools-panel>
+  </mat-sidenav>
+
+  <!-- Main chat area -->
+  <mat-sidenav-content class="main-content">
+    <app-chat-window
+      [messages]="messages"
+      [loading]="loading"
+      [agentType]="agentType"
+      (sendTask)="onSendTask($event)">
+    </app-chat-window>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

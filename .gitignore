@@ -1,0 +1,44 @@
+# ─── IDE ──────────────────────────────────────
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# ─── AI assistants ────────────────────────────
+.claude/
+
+# ─── Java / Maven ─────────────────────────────
+target/
+*.class
+*.jar
+*.war
+
+# ─── Angular / Node ───────────────────────────
+node_modules/
+dist/
+.angular/
+.sass-cache/
+*.tsbuildinfo
+.tmp/
+
+# ─── OS files ─────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ─── Environment & secrets ────────────────────
+.env
+.env.local
+.env.*.local
+
+# ─── Logs ─────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ─── Misc ─────────────────────────────────────
+*.swp
+*.swo
+*~

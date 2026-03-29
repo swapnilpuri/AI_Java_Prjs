@@ -1,0 +1,71 @@
+<div class="config-panel">
+
+  <!-- Agent Type -->
+  <div class="section">
+    <h4 class="section-title">
+      <mat-icon>smart_toy</mat-icon> Agent Type
+    </h4>
+    <mat-radio-group
+      [ngModel]="agentType"
+      (ngModelChange)="agentTypeChange.emit($event)"
+      class="agent-radio-group">
+      @for (agent of agents; track agent.value) {
+        <mat-radio-button [value]="agent.value" class="agent-radio">
+          <div class="agent-option">
+            <mat-icon class="agent-icon">{{ agent.icon }}</mat-icon>
+            <div>
+              <div class="agent-label">{{ agent.label }}</div>
+              <div class="agent-desc">{{ agent.desc }}</div>
+            </div>
+          </div>
+        </mat-radio-button>
+      }
+    </mat-radio-group>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <!-- Session -->
+  <div class="section">
+    <h4 class="section-title">
+      <mat-icon>key</mat-icon> Session
+    </h4>
+    <mat-form-field appearance="outline" class="session-field">
+      <mat-label>Session ID</mat-label>
+      <input matInput
+             [ngModel]="sessionId"
+             (ngModelChange)="sessionIdChange.emit($event)"
+             placeholder="Leave blank for auto-generate">
+      <mat-hint>Reuse to maintain memory</mat-hint>
+    </mat-form-field>
+    <div class="session-actions">
+      <button mat-stroked-button color="primary" (click)="newSession.emit()"
+              matTooltip="Generate a new session ID">
+        <mat-icon>refresh</mat-icon> New Session
+      </button>
+      <button mat-stroked-button color="warn" (click)="clearSession.emit()"
+              [disabled]="!sessionId"
+              matTooltip="Clear conversation memory for this session">
+        <mat-icon>delete_outline</mat-icon> Clear
+      </button>
+    </div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <!-- Context -->
+  <div class="section">
+    <h4 class="section-title">
+      <mat-icon>info_outline</mat-icon> Context (optional)
+    </h4>
+    <mat-form-field appearance="outline">
+      <mat-label>Background information</mat-label>
+      <textarea matInput rows="3"
+                [ngModel]="context"
+                (ngModelChange)="contextChange.emit($event)"
+                placeholder="Extra context or constraints for the agent…">
+      </textarea>
+    </mat-form-field>
+  </div>
+
+</div>

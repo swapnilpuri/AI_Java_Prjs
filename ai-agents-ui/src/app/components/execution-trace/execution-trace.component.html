@@ -1,0 +1,45 @@
+<mat-expansion-panel class="trace-panel">
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      <mat-icon class="trace-icon">timeline</mat-icon>
+      Execution Trace
+      <span class="step-count">({{ steps.length }} steps)</span>
+    </mat-panel-title>
+    <mat-panel-description>
+      <span class="stat">⚡ {{ llmCallCount }} LLM calls</span>
+      <span class="stat">📊 {{ totalTokens }} tokens</span>
+    </mat-panel-description>
+  </mat-expansion-panel-header>
+
+  <div class="trace-steps">
+    @for (step of steps; track step.stepNumber) {
+      <div class="trace-step">
+        <div class="step-header">
+          <span class="step-num">#{{ step.stepNumber }}</span>
+          <span class="step-badge {{ step.stepType }}">
+            <mat-icon class="step-icon-sm">{{ stepIcon(step.stepType) }}</mat-icon>
+            {{ step.stepType }}
+          </span>
+          @if (step.toolName) {
+            <span class="tool-name">{{ step.toolName }}</span>
+          }
+        </div>
+        <p class="step-desc">{{ step.description }}</p>
+
+        @if (step.toolInput) {
+          <div class="tool-io">
+            <span class="io-label">Input:</span>
+            <pre class="io-code">{{ formatInput(step.toolInput) }}</pre>
+          </div>
+        }
+        @if (step.toolOutput) {
+          <div class="tool-io">
+            <span class="io-label">Output:</span>
+            <pre class="io-code output">{{ step.toolOutput }}</pre>
+          </div>
+        }
+      </div>
+      @if (!$last) { <mat-divider></mat-divider> }
+    }
+  </div>
+</mat-expansion-panel>

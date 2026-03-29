@@ -1,0 +1,105 @@
+.trace-panel {
+  background: #0d1117 !important;
+  border: 1px solid #2a2d3e !important;
+  margin-top: 10px;
+
+  ::ng-deep .mat-expansion-panel-header {
+    background: #161b27 !important;
+    &:hover { background: #1e2438 !important; }
+  }
+}
+
+.trace-icon { font-size: 18px; height: 18px; width: 18px; margin-right: 6px; color: #7986cb; }
+
+.step-count { margin-left: 8px; color: #7986cb; font-size: 13px; }
+
+.stat {
+  font-size: 12px;
+  color: #90a4ae;
+  margin-left: 12px;
+}
+
+.trace-steps { padding: 8px 0; }
+
+.trace-step {
+  padding: 10px 16px;
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .step-num {
+    font-size: 11px;
+    color: #546e7a;
+    min-width: 24px;
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+
+    &.THINK   { background: #1565c0; color: #fff; }
+    &.ACT     { background: #bf360c; color: #fff; }
+    &.OBSERVE { background: #1b5e20; color: #fff; }
+    &.PLAN    { background: #4a148c; color: #fff; }
+    &.REFLECT { background: #e65100; color: #fff; }
+    &.ROUTE   { background: #006064; color: #fff; }
+  }
+
+  .step-icon-sm { font-size: 13px; height: 13px; width: 13px; }
+
+  .tool-name {
+    font-family: monospace;
+    font-size: 12px;
+    background: #263238;
+    color: #80cbc4;
+    padding: 1px 8px;
+    border-radius: 4px;
+  }
+
+  .step-desc {
+    margin: 4px 0 6px 32px;
+    font-size: 13px;
+    color: #b0bec5;
+    line-height: 1.5;
+  }
+
+  .tool-io {
+    margin-left: 32px;
+    margin-bottom: 4px;
+
+    .io-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #546e7a;
+      letter-spacing: 0.5px;
+    }
+
+    .io-code {
+      margin: 4px 0;
+      padding: 8px 10px;
+      background: #0a0e1a;
+      border: 1px solid #1e2a3a;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #a5d6a7;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+
+      &.output { color: #80cbc4; }
+    }
+  }
+}
+
+mat-divider { border-color: #1e2438 !important; }

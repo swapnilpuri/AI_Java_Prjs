@@ -1,0 +1,43 @@
+/* Global styles */
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background: #0f1117;
+  color: #e0e0e0;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1a1d27; }
+::-webkit-scrollbar-thumb { background: #3f51b5; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #5c6bc0; }
+
+/* Material overrides for dark theme */
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mat-mdc-card {
+  background: #1a1d27 !important;
+}
+
+/* Step type badge colours */
+.step-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  &.THINK   { background: #1565c0; color: #fff; }
+  &.ACT     { background: #e65100; color: #fff; }
+  &.OBSERVE { background: #2e7d32; color: #fff; }
+  &.PLAN    { background: #6a1b9a; color: #fff; }
+  &.REFLECT { background: #f57f17; color: #fff; }
+  &.ROUTE   { background: #00838f; color: #fff; }
+}

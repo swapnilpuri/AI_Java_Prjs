@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: ai-agents-poc
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+server:
+  port: 8080
+
+# OpenAI API Configuration
+openai:
+  api-key: ${OPENAI_API_KEY}
+  base-url: https://api.openai.com
+  model: gpt-4o-mini        # or gpt-4o for higher quality
+  max-tokens: 4096
+  timeout-seconds: 60
+
+# Agent Configuration
+agents:
+  react:
+    max-iterations: 10
+    temperature: 0.7
+  planner:
+    max-subtasks: 5
+    temperature: 0.3
+  orchestrator:
+    temperature: 0.5
+
+# Memory Configuration
+memory:
+  max-messages-per-session: 50
+  session-ttl-minutes: 60
+
+logging:
+  level:
+    com.aiagents.poc: DEBUG
+    org.springframework.web: INFO

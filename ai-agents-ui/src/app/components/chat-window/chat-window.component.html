@@ -1,0 +1,135 @@
+<div class="chat-container">
+
+  <!-- Messages area -->
+  <div class="messages-area" #scrollContainer>
+
+    <!-- Empty state -->
+    @if (messages.length === 0 && !loading) {
+      <div class="empty-state">
+        <mat-icon class="empty-icon">smart_toy</mat-icon>
+        <h3>AI Agents POC</h3>
+        <p>Select an agent type on the left, then ask anything.</p>
+        <div class="example-chips">
+          <p class="examples-label">Try these examples:</p>
+          @for (prompt of examplePrompts(); track prompt) {
+            <button mat-stroked-button class="example-chip" (click)="taskText = prompt">
+              {{ prompt }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Message list -->
+    @for (entry of messages; track entry.id) {
+
+      <!-- User bubble -->
+      @if (entry.role === 'user') {
+        <div class="message user-message">
+          <div class="bubble user-bubble">
+            <p>{{ entry.text }}</p>
+          </div>
+          <span class="timestamp">{{ entry.timestamp | date:'HH:mm:ss' }}</span>
+        </div>
+      }
+
+      <!-- Agent response -->
+      @if (entry.role === 'agent') {
+        <div class="message agent-message">
+          <div class="agent-header">
+            <mat-icon class="agent-avatar">{{ agentIcon(agentType) }}</mat-icon>
+            <span class="agent-name">{{ entry.agentType ?? agentLabel(agentType) }}</span>
+            <span class="timestamp">{{ entry.timestamp | date:'HH:mm:ss' }}</span>
+          </div>
+
+          @if (entry.loading) {
+            <div class="loading-bubble">
+              <mat-spinner diameter="20"></mat-spinner>
+              <span>Agent is thinking…</span>
+            </div>
+          } @else if (entry.response) {
+            <div class="bubble agent-bubble"
+                 [class.error-bubble]="!entry.response.success">
+
+              <!-- Result text -->
+              <div class="result-text">{{ entry.response.result || entry.response.error }}</div>
+
+              <!-- Stats row -->
+              @if (entry.response.success) {
+                <div class="stats-row">
+                  <span class="stat-chip">
+                    <mat-icon>bolt</mat-icon>
+                    {{ entry.response.llmCallCount }} LLM call{{ entry.response.llmCallCount !== 1 ? 's' : '' }}
+                  </span>
+                  <span class="stat-chip">
+                    <mat-icon>data_usage</mat-icon>
+                    {{ entry.response.totalTokensUsed }} tokens
+                  </span>
+                  <span class="stat-chip session-chip">
+                    <mat-icon>key</mat-icon>
+                    {{ entry.response.sessionId }}
+                  </span>
+                  <button mat-icon-button class="copy-btn"
+                          matTooltip="Copy result"
+                          (click)="copyToClipboard(entry.response.result || '')">
+                    <mat-icon>content_copy</mat-icon>
+                  </button>
+                </div>
+
+                <!-- Execution trace (collapsible) -->
+                @if (entry.response.executionTrace && entry.response.executionTrace.length) {
+                  <app-execution-trace
+                    [steps]="entry.response.executionTrace"
+                    [llmCallCount]="entry.response.llmCallCount"
+                    [totalTokens]="entry.response.totalTokensUsed">
+                  </app-execution-trace>
+                }
+              }
+            </div>
+          }
+        </div>
+      }
+    }
+
+    <!-- Loading placeholder while waiting -->
+    @if (loading) {
+      <div class="message agent-message">
+        <div class="agent-header">
+          <mat-icon class="agent-avatar">{{ agentIcon(agentType) }}</mat-icon>
+          <span class="agent-name">{{ agentLabel(agentType) }}</span>
+        </div>
+        <div class="loading-bubble">
+          <mat-spinner diameter="20"></mat-spinner>
+          <span>Agent is working…</span>
+        </div>
+      </div>
+    }
+
+  </div>
+
+  <!-- Input area -->
+  <div class="input-area">
+    <mat-form-field appearance="outline" class="task-field">
+      <mat-label>Ask the agent anything…</mat-label>
+      <textarea matInput
+                #taskInput
+                [(ngModel)]="taskText"
+                (keydown)="onKeydown($event)"
+                rows="2"
+                [disabled]="loading"
+                placeholder="Type your task or question here (Enter to send, Shift+Enter for new line)">
+      </textarea>
+    </mat-form-field>
+    <button mat-fab color="primary"
+            (click)="onSend()"
+            [disabled]="!taskText.trim() || loading"
+            matTooltip="Send (Enter)">
+      @if (loading) {
+        <mat-spinner diameter="24" color="accent"></mat-spinner>
+      } @else {
+        <mat-icon>send</mat-icon>
+      }
+    </button>
+  </div>
+
+</div>
